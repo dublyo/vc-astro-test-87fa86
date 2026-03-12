@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro'
+import Header from '../components/layout/Header.astro'
+import Footer from '../components/layout/Footer.astro'
+
+const features = [
+  { title: 'Lightning Fast', description: 'Built on Astro with server-side rendering and React islands for optimal performance.' },
+  { title: 'Database Ready', description: 'Prisma ORM with PostgreSQL — type-safe queries and easy migrations.' },
+  { title: 'Deploy Anywhere', description: 'Docker-ready with GitHub Actions CI/CD — push to main and ship.' },
+]
+---
+
+<Base title="My App">
+  <div class="flex min-h-screen flex-col">
+    <Header />
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-4xl text-center">
+          <h1 class="text-4xl font-bold tracking-tight sm:text-6xl">
+            Build your next
+            <span class="text-primary-600 dark:text-primary-400">web app</span>
+            in minutes
+          </h1>
+          <p class="mt-6 text-lg leading-8 text-gray-600 dark:text-gray-400">
+            A clean full-stack starter with Astro, React, Tailwind, and Prisma — ready to build on.
+          </p>
+        </div>
+      </section>
+
+      <!-- Features Grid -->
+      <section class="px-4 py-24 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl">
+          <div class="text-center">
+            <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Everything you need</h2>
+            <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+              All the essentials for building a modern web application.
+            </p>
+          </div>
+          <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((feature) => (
+              <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition-shadow hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
+                <h3 class="text-lg font-semibold">{feature.title}</h3>
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Base>
